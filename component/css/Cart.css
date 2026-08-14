@@ -1,0 +1,307 @@
+/* ================================
+   🛒 CART PAGE - ELEGANT LUXURY
+================================ */
+.cart-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 60px 40px;
+    background: var(--background);
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    justify-items: center;
+  }
+  
+  /* ✅ Product Card - Elegant */
+  .cart-item {
+    background: var(--card-bg);
+    width: 280px;
+    height: 380px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.3s ease;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+  }
+  
+  .cart-item:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--accent-gold);
+  }
+  
+  /* 🖼️ Product Image */
+  .cart-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    background: var(--background);
+    border-bottom: 1px solid var(--border-light);
+    padding: 15px;
+    transition: transform 0.3s ease;
+  }
+  
+  .cart-item:hover img {
+    transform: scale(1.03);
+  }
+  
+  /* 📋 Product Details */
+  .cart-details {
+    padding: 10px;
+  }
+  
+  .cart-details h3 {
+    font-size: 17px;
+    color: #1e293b;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  
+  .cart-details .price {
+    color: var(--accent-gold);
+    font-weight: 500;
+    font-size: 16px;
+  }
+  
+  .cart-details p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 3px 0;
+  }
+  
+  /* 🎛️ Buttons Row */
+  .cart-actions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 0 15px;
+  }
+  
+  .cart-actions button {
+    border: none;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 7px 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 35px;
+    border-radius: 6px;
+  }
+  
+  /* + button */
+  .cart-actions button:nth-child(1) {
+    background: var(--accent-gold);
+  }
+  .cart-actions button:nth-child(1):hover {
+    background: var(--gold-dark);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-gold);
+  }
+  
+  /* - button */
+  .cart-actions button:nth-child(2) {
+    background: var(--text-muted);
+  }
+  .cart-actions button:nth-child(2):hover {
+    background: var(--text-dark);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+  
+  /* Remove button */
+  .cart-actions button:nth-child(3) {
+    background: #DC2626;
+  }
+  .cart-actions button:nth-child(3):hover {
+    background: #B91C1C;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+  }
+  
+  /* 💰 Total Price - Elegant Card */
+  .total-price {
+    grid-column: 1 / -1;
+    background: var(--card-bg);
+    border-top: 2px solid var(--accent-gold);
+    box-shadow: var(--shadow-lg);
+    color: var(--text-dark);
+    font-size: 22px;
+    font-weight: 500;
+    text-align: center;
+    padding: 30px 25px;
+    margin-top: 40px;
+    width: 100%;
+    max-width: 900px;
+    justify-self: center;
+    border-radius: var(--radius-lg);
+    position: relative;
+    border: 1px solid var(--border-light);
+  }
+  
+  .total-price::before {
+    content: "🛍️ Your Cart Summary";
+    display: block;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--accent-gold);
+    margin-bottom: 12px;
+  }
+  
+  /* ✨ Subtle hover */
+  .total-price:hover {
+    box-shadow: var(--shadow-xl);
+  }
+  
+  /* 📱 Responsive */
+  
+  /* Tablet (768px - 1024px) */
+  @media (max-width: 1024px) {
+    .cart-container {
+      padding: 40px 30px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+
+    .cart-item {
+      height: 380px;
+    }
+
+    .total-price {
+      max-width: 700px;
+    }
+  }
+
+  /* Mobile (max-width: 768px) */
+  @media (max-width: 768px) {
+    .cart-container {
+      padding: 30px 15px;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+  
+    .cart-item {
+      width: 100%;
+      height: auto;
+      min-height: 280px;
+    }
+
+    .cart-image {
+      height: 140px;
+    }
+
+    .cart-details h3 {
+      font-size: 15px;
+    }
+
+    .cart-details .price {
+      font-size: 15px;
+    }
+
+    .cart-details p {
+      font-size: 13px;
+    }
+
+    .cart-actions {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quantity-controls {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .quantity-controls button {
+      width: 35px;
+      height: 35px;
+      font-size: 16px;
+    }
+
+    .quantity-controls span {
+      font-size: 15px;
+      min-width: 35px;
+    }
+
+    .btn-remove {
+      width: 100%;
+      padding: 10px;
+      font-size: 13px;
+    }
+
+    .btn-buy {
+      width: 100%;
+      padding: 10px;
+      font-size: 13px;
+    }
+  
+    .total-price {
+      font-size: 20px;
+      padding: 20px 18px;
+      max-width: 100%;
+    }
+
+    .total-price::before {
+      font-size: 14px;
+    }
+  }
+
+  /* Small Mobile (max-width: 480px) */
+  @media (max-width: 480px) {
+    .cart-container {
+      padding: 20px 10px;
+      gap: 15px;
+    }
+
+    .cart-item {
+      min-height: 260px;
+      padding: 12px;
+    }
+
+    .cart-image {
+      height: 120px;
+    }
+
+    .cart-details h3 {
+      font-size: 14px;
+    }
+
+    .cart-details .price {
+      font-size: 14px;
+    }
+
+    .cart-details p {
+      font-size: 12px;
+    }
+
+    .quantity-controls button {
+      width: 32px;
+      height: 32px;
+      font-size: 14px;
+    }
+
+    .quantity-controls span {
+      font-size: 14px;
+      min-width: 30px;
+    }
+
+    .btn-remove,
+    .btn-buy {
+      padding: 8px;
+      font-size: 12px;
+    }
+
+    .total-price {
+      font-size: 18px;
+      padding: 18px 15px;
+    }
+
+    .total-price::before {
+      font-size: 13px;
+    }
+  }
+  
